@@ -1,0 +1,594 @@
+#Práctica 3
+##1. Tomando como base de trabajo el SSH pruebe sus diversas utilidades:
+**a. Abra un shell remoto sobre SSH y analice el proceso que se realiza.**
+```bash
+ssh -v lsi@10.11.48.42
+```
+<details>
+<summary>Ver salida completa de la terminal</summary>
+debug1: OpenSSH_10.5p1, OpenSSL 3.5.8 25 Aug 2026
+debug1: Reading configuration data /etc/ssh_config
+debug1: /etc/ssh_config line 9: Deprecated option "useroaming"
+debug1: no pubkey loaded from /home/Usuario/.ssh/id_rsa
+debug1: identity file /home/Usuario/.ssh/id_rsa type -1
+debug1: no identity pubkey loaded from /home/Usuario/.ssh/id_rsa
+debug1: no pubkey loaded from /home/Usuario/.ssh/id_ecdsa
+debug1: identity file /home/Usuario/.ssh/id_ecdsa type -1
+debug1: no identity pubkey loaded from /home/Usuario/.ssh/id_ecdsa
+debug1: no pubkey loaded from /home/Usuario/.ssh/id_ecdsa_sk
+debug1: identity file /home/Usuario/.ssh/id_ecdsa_sk type -1
+debug1: no identity pubkey loaded from /home/Usuario/.ssh/id_ecdsa_sk
+debug1: no pubkey loaded from /home/Usuario/.ssh/id_ed25519
+debug1: identity file /home/Usuario/.ssh/id_ed25519 type -1
+debug1: no identity pubkey loaded from /home/Usuario/.ssh/id_ed25519
+debug1: no pubkey loaded from /home/Usuario/.ssh/id_ed25519_sk
+debug1: identity file /home/Usuario/.ssh/id_ed25519_sk type -1
+debug1: no identity pubkey loaded from /home/Usuario/.ssh/id_ed25519_sk
+debug1: no pubkey loaded from /home/Usuario/.ssh/id_mldsa44_ed25519
+debug1: identity file /home/Usuario/.ssh/id_mldsa44_ed25519 type -1
+debug1: no identity pubkey loaded from /home/Usuario/.ssh/id_mldsa44_ed25519
+debug1: Connecting to 10.11.48.42 [10.11.48.42] port 22.
+debug1: Connection established.
+debug1: Local version string SSH-2.0-OpenSSH_10.5
+debug1: Remote protocol version 2.0, remote software version OpenSSH_10.0p2 Debian-7+deb13u4
+debug1: compat_banner: match: OpenSSH_10.0p2 Debian-7+deb13u4 pat OpenSSH* compat 0x04000000
+debug1: Authenticating to 10.11.48.42:22 as 'lsi'
+debug1: load_hostkeys: fopen /home/Usuario/.ssh/known_hosts2: No such file or directory
+debug1: load_hostkeys: fopen /etc/ssh_known_hosts: No such file or directory
+debug1: load_hostkeys: fopen /etc/ssh_known_hosts2: No such file or directory
+debug1: SSH2_MSG_KEXINIT sent
+debug1: SSH2_MSG_KEXINIT received
+debug1: kex: algorithm: mlkem768x25519-sha256
+debug1: kex: host key algorithm: ssh-ed25519
+debug1: kex: server->client cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
+debug1: kex: client->server cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
+debug1: expecting SSH2_MSG_KEX_ECDH_REPLY
+debug1: SSH2_MSG_KEX_ECDH_REPLY received
+debug1: Server host key: ssh-ed25519 SHA256:Eb5iKNG1lzVB+fj/p3LVk3UFbPYfzFvoyGtjOEACbwc
+debug1: load_hostkeys: fopen /home/Usuario/.ssh/known_hosts2: No such file or directory
+debug1: load_hostkeys: fopen /etc/ssh_known_hosts: No such file or directory
+debug1: load_hostkeys: fopen /etc/ssh_known_hosts2: No such file or directory
+debug1: Host '10.11.48.42' is known and matches the ED25519 host key.
+debug1: Found key in /home/Usuario/.ssh/known_hosts:1
+debug1: ssh_packet_send2_wrapped: resetting send seqnr 3
+debug1: rekey out after 134217728 blocks
+debug1: SSH2_MSG_NEWKEYS sent
+debug1: Sending SSH2_MSG_EXT_INFO
+debug1: expecting SSH2_MSG_NEWKEYS
+debug1: ssh_packet_read_poll2: resetting read seqnr 3
+debug1: SSH2_MSG_NEWKEYS received
+debug1: rekey in after 134217728 blocks
+debug1: SSH2_MSG_EXT_INFO received
+debug1: kex_ext_info_client_parse: server-sig-algs=<ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256>
+debug1: kex_ext_info_check_ver: publickey-hostbound@openssh.com=<0>
+debug1: kex_ext_info_check_ver: ping@openssh.com=<0>
+debug1: SSH2_MSG_SERVICE_ACCEPT received
+debug1: SSH2_MSG_EXT_INFO received
+debug1: kex_ext_info_client_parse: server-sig-algs=<ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256>
+debug1: Authentications that can continue: publickey,password
+debug1: Next authentication method: publickey
+debug1: Will attempt key: /home/Usuario/.ssh/id_rsa
+debug1: Will attempt key: /home/Usuario/.ssh/id_ecdsa
+debug1: Will attempt key: /home/Usuario/.ssh/id_ecdsa_sk
+debug1: Will attempt key: /home/Usuario/.ssh/id_ed25519
+debug1: Will attempt key: /home/Usuario/.ssh/id_ed25519_sk
+debug1: Will attempt key: /home/Usuario/.ssh/id_mldsa44_ed25519
+debug1: Trying private key: /home/Usuario/.ssh/id_rsa
+debug1: Trying private key: /home/Usuario/.ssh/id_ecdsa
+debug1: Trying private key: /home/Usuario/.ssh/id_ecdsa_sk
+debug1: Trying private key: /home/Usuario/.ssh/id_ed25519
+debug1: Trying private key: /home/Usuario/.ssh/id_ed25519_sk
+debug1: Trying private key: /home/Usuario/.ssh/id_mldsa44_ed25519
+debug1: Next authentication method: password
+lsi@10.11.48.42's password:
+Authenticated to 10.11.48.42 ([10.11.48.42]:22) using "password".
+debug1: channel 0: new session [client-session] (inactive timeout: 0)
+debug1: Requesting no-more-sessions@openssh.com
+debug1: Entering interactive session.
+debug1: pledge: exec
+debug1: client_input_global_request: rtype hostkeys-00@openssh.com want_reply 0
+debug1: client_input_hostkeys: searching /home/Usuario/.ssh/known_hosts for 10.11.48.42 / (none)
+debug1: client_input_hostkeys: searching /home/Usuario/.ssh/known_hosts2 for 10.11.48.42 / (none)
+debug1: client_input_hostkeys: hostkeys file /home/Usuario/.ssh/known_hosts2 does not exist
+debug1: client_input_hostkeys: no new or deprecated keys from server
+debug1: No xauth program.
+debug1: Requesting X11 forwarding with authentication spoofing.
+Linux debian 6.12.107+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.107-1 (2026-08-29) x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+Last login: Thu Dec  3 13:13:19 2026 from 127.0.0.1
+</details>
+
+## a.2 Configure su fichero `ssh_known_hosts` para dar soporte a la clave pública del servidor
+
+El objetivo es configurar el fichero global `/etc/ssh/ssh_known_hosts` para que todos los usuarios de nuestra máquina puedan verificar la identidad del servidor SSH sin tener que aceptar individualmente su clave pública.
+
+**Máquinas utilizadas:**
+
+- Mi máquina (cliente): `10.11.48.42`.
+- Máquina de mi compañera (servidor): `10.11.48.49`.
+
+### 1. Obtención de las claves públicas del servidor
+
+Desde mi máquina (.42), obtenemos las claves públicas del servidor SSH de mi compañera.
+
+```bash
+ssh-keyscan 10.11.48.49
+```
+
+Observamos que obtenemos tres tipos de claves públicas:
+
+- RSA.
+- ECDSA.
+- ED25519.
+
+Guardamos las claves obtenidas en un fichero temporal:
+
+```bash
+ssh-keyscan 10.11.48.49 > /tmp/compi_keys
+```
+
+### 2. Verificación de las claves públicas
+
+Antes de añadir las claves al fichero global, debemos comprobar que pertenecen realmente al servidor de nuestra compañera.
+
+Desde mi máquina (.42), obtenemos las huellas digitales de las claves descargadas:
+
+```bash
+ssh-keygen -lf /tmp/compi_keys
+```
+
+**Salida:**
+
+```text
+2048 SHA256:uHDEZofgG4iQ9aaIgUiU9/t6GEvx5tThWsXDY3NcWss 10.11.48.49 (RSA)
+256 SHA256:wLmK62az7+VsahKyw7/XAtDRigZYSI73jQGTVMrA3CU 10.11.48.49 (ECDSA)
+256 SHA256:euLDk2CpsrusmAtSoDdvIjt+tSepoHjPhkSI09/iybk 10.11.48.49 (ED25519)
+```
+
+Desde la máquina de mi compañera (.49), consultamos las claves públicas del servidor:
+
+```bash
+ls -l /etc/ssh/ssh_host*.pub
+```
+
+**Salida:**
+
+```text
+-rw-r--r-- 1 root root 601 sep 18 10:26 /etc/ssh/ssh_host_dsa_key.pub
+-rw-r--r-- 1 root root 173 sep 18 10:26 /etc/ssh/ssh_host_ecdsa_key.pub
+-rw-r--r-- 1 root root  93 sep 18 10:26 /etc/ssh/ssh_host_ed25519_key.pub
+-rw-r--r-- 1 root root 393 sep 18 10:26 /etc/ssh/ssh_host_rsa_key.pub
+```
+
+Obtenemos las huellas digitales de las claves originales:
+
+```bash
+for clave in /etc/ssh/ssh_host*.pub; do
+    ssh-keygen -lf "$clave"
+done
+```
+
+**Salida:**
+
+```text
+/etc/ssh/ssh_host_dsa_key.pub is not a public key file.
+256 SHA256:wLmK62az7+VsahKyw7/XAtDRigZYSI73jQGTVMrA3CU root@debian (ECDSA)
+256 SHA256:euLDk2CpsrusmAtSoDdvIjt+tSepoHjPhkSI09/iybk root@debian (ED25519)
+2048 SHA256:uHDEZofgG4iQ9aaIgUiU9/t6GEvx5tThWsXDY3NcWss root@debian (RSA)
+```
+
+Comprobamos que las tres huellas digitales coinciden exactamente con las obtenidas desde nuestra máquina.
+
+La clave DSA no se reconoce porque se trata de un algoritmo antiguo cuyo soporte ha sido eliminado en OpenSSH 10.0.
+
+### 3. Añadir las claves al fichero global
+
+Desde mi máquina (.42), añadimos las claves públicas verificadas al fichero global:
+
+```bash
+sudo tee -a /etc/ssh/ssh_known_hosts < /tmp/compi_keys
+```
+
+- `sudo`: ejecuta el comando con permisos de administrador.
+- `tee`: escribe el contenido recibido en el fichero y lo muestra por pantalla.
+- `-a`: añade el contenido sin sobrescribir las claves existentes.
+- `<`: redirige el contenido del fichero temporal como entrada del comando.
+
+Comprobamos el contenido del fichero global:
+
+```bash
+sudo cat /etc/ssh/ssh_known_hosts
+```
+
+De esta manera, las claves públicas del servidor quedan disponibles para todos los usuarios de nuestra máquina.
+
+### 4. Comprobación del funcionamiento
+
+Para comprobar que SSH utiliza el fichero global, eliminamos el fichero personal `known_hosts`.
+
+Primero comprobamos que existe:
+
+```bash
+ls -l $HOME/.ssh/known_hosts
+```
+
+**Salida:**
+
+```text
+-rw------- 1 lsi lsi 1612 dic 3 13:13 /home/lsi/.ssh/known_hosts
+```
+
+Realizamos una copia de seguridad:
+
+```bash
+cp $HOME/.ssh/known_hosts $HOME/.ssh/known_hosts.bak
+```
+
+Eliminamos el fichero personal:
+
+```bash
+rm $HOME/.ssh/known_hosts
+```
+
+Comprobamos que ya no existe:
+
+```bash
+ls -l $HOME/.ssh/known_hosts
+```
+
+**Salida:**
+
+```text
+ls: no se puede acceder a '/home/lsi/.ssh/known_hosts': No existe el fichero o el directorio
+```
+
+A continuación, establecemos una conexión SSH con la máquina de nuestra compañera:
+
+```bash
+ssh -v lsi@10.11.48.49
+```
+
+**Líneas relevantes de la salida:**
+
+```text
+debug1: load_hostkeys: fopen /home/lsi/.ssh/known_hosts: No such file or directory
+debug1: load_hostkeys: fopen /home/lsi/.ssh/known_hosts2: No such file or directory
+debug1: load_hostkeys: fopen /etc/ssh/ssh_known_hosts2: No such file or directory
+debug1: Host '10.11.48.49' is known and matches the ED25519 host key.
+debug1: Found key in /etc/ssh/ssh_known_hosts:6
+```
+
+Observamos que, aunque el fichero personal no existe, SSH reconoce la clave pública del servidor y la encuentra en la línea 6 del fichero global.
+
+No aparece la pregunta de aceptación de la clave pública del servidor y se pasa directamente a la autenticación del usuario.
+
+```text
+debug1: Next authentication method: password
+lsi@10.11.48.49's password:
+Authenticated to 10.11.48.49 ([10.11.48.49]:22) using "password".
+```
+
+Finalmente, se establece el shell remoto:
+
+```text
+debug1: Entering interactive session.
+```
+
+Por tanto, comprobamos que el fichero global funciona correctamente.
+
+### 5. Conclusión
+
+Existen dos tipos de ficheros `known_hosts`:
+
+| Fichero | Ámbito |
+|---|---|
+| `$HOME/.ssh/known_hosts` | Específico de cada usuario. |
+| `/etc/ssh/ssh_known_hosts` | Global para todos los usuarios del sistema. |
+
+Si tenemos 50 usuarios en nuestra máquina, podemos almacenar las claves públicas verificadas de un servidor SSH en el fichero global para que ninguno de ellos tenga que aceptar manualmente la clave pública en su primera conexión.
+
+Todos los usuarios podrán verificar la identidad del servidor utilizando el fichero global.
+
+Esto no elimina la necesidad de autenticar al usuario, que en nuestro caso se realiza mediante contraseña.
+
+Debemos distinguir entre la autenticación del servidor, mediante su clave pública, y la autenticación del usuario, mediante contraseña o clave pública.
+
+### 6. Restauración del fichero personal
+
+Una vez finalizada la comprobación, podemos recuperar el fichero personal para conservar las claves de otros servidores conocidos.
+
+Salimos del shell remoto:
+
+```bash
+exit
+```
+
+Desde nuestra máquina (.42), restauramos el fichero:
+
+```bash
+cp $HOME/.ssh/known_hosts.bak $HOME/.ssh/known_hosts
+```
+
+## b. Haga una copia remota de un fichero utilizando un algoritmo de cifrado determinado. Analice el proceso que se realiza.
+
+Para realizar una copia remota de un fichero utilizamos `scp`, que permite transferir ficheros de forma segura mediante una conexión SSH.
+
+La sintaxis general es:
+
+```bash
+scp [opciones] origen destino
+```
+
+### 1. Creación del fichero
+
+Desde mi máquina (10.11.48.42), creamos un fichero de prueba:
+
+```bash
+echo "Hola compañera" > hola.txt
+```
+
+### 2. Algoritmos de cifrado disponibles
+
+Consultamos los algoritmos de cifrado simétrico que soporta nuestro cliente SSH:
+
+```bash
+ssh -Q cipher
+```
+
+**Salida:**
+
+```text
+3des-cbc
+aes128-cbc
+aes192-cbc
+aes256-cbc
+aes128-ctr
+aes192-ctr
+aes256-ctr
+aes128-gcm@openssh.com
+aes256-gcm@openssh.com
+chacha20-poly1305@openssh.com
+```
+
+Los algoritmos simétricos utilizan la misma clave para cifrar y descifrar los datos. Son más rápidos que los algoritmos asimétricos y se utilizan para cifrar el tráfico de la conexión SSH.
+
+La lista muestra los algoritmos soportados por el cliente, aunque no todos tienen que estar habilitados por defecto ni ser admitidos por el servidor.
+
+Para esta prueba seleccionamos `aes256-ctr`, que utiliza una clave de 256 bits y funciona en modo contador (CTR).
+### 3. Copia de mi máquina a la de mi compañera
+
+Desde mi máquina (.42), ejecutamos:
+
+```bash
+scp -v -o Ciphers=aes256-ctr hola.txt lsi@10.11.48.49:/home/lsi/
+```
+
+- `scp`: permite realizar una copia remota segura.
+- `-v`: muestra información detallada del proceso (verbose).
+- `-o`: permite especificar opciones de configuración SSH.
+- `Ciphers=aes256-ctr`: selecciona el algoritmo de cifrado simétrico.
+- `hola.txt`: fichero de origen.
+- `lsi@10.11.48.49`: usuario y servidor de destino.
+- `/home/lsi/`: directorio de destino.
+
+### 4. Análisis del proceso
+
+#### 4.1. Apertura de la conexión
+
+```text
+Executing: program /usr/bin/ssh host 10.11.48.49, user lsi, command sftp
+debug1: Reading configuration data /etc/ssh/ssh_config
+debug1: Connecting to 10.11.48.49 [10.11.48.49] port 22.
+debug1: Connection established.
+```
+
+El cliente lee su fichero de configuración y establece una conexión TCP con el servidor SSH mediante el puerto 22.
+
+#### 4.2. Negociación de algoritmos criptográficos
+
+```text
+debug1: SSH2_MSG_KEXINIT sent
+debug1: SSH2_MSG_KEXINIT received
+```
+
+El cliente y el servidor intercambian sus listas de algoritmos criptográficos ordenadas por preferencia.
+
+Para cada categoría se selecciona el primer algoritmo de la lista del cliente que también soporta el servidor.
+
+```text
+debug1: kex: algorithm: mlkem768x25519-sha256
+debug1: kex: host key algorithm: ssh-ed25519
+debug1: kex: server->client cipher: aes256-ctr MAC: umac-64-etm@openssh.com compression: none
+debug1: kex: client->server cipher: aes256-ctr MAC: umac-64-etm@openssh.com compression: none
+```
+
+Los algoritmos seleccionados son:
+
+| Categoría | Algoritmo | Función |
+|---|---|---|
+| KexAlgorithms | mlkem768x25519-sha256 | Establecimiento de un secreto compartido. |
+| HostKeyAlgorithms | ssh-ed25519 | Autenticación del servidor. |
+| Ciphers | aes256-ctr | Cifrado simétrico del tráfico. |
+| MACs | umac-64-etm@openssh.com | Integridad y autenticidad de los mensajes. |
+| Compression | none | No se utiliza compresión. |
+
+Comprobamos que se ha seleccionado `aes256-ctr` tanto para la comunicación cliente-servidor como para la comunicación servidor-cliente.
+
+AES-256-CTR utiliza una clave de 256 bits y funciona en modo contador.
+
+#### 4.3. Autenticación del servidor
+
+```text
+debug1: Server host key: ssh-ed25519 SHA256:euLDk2CpsrusmAtSoDdvIjt+tSepoHjPhkSI09/iybk
+debug1: Host '10.11.48.49' is known and matches the ED25519 host key.
+debug1: Found key in /home/lsi/.ssh/known_hosts:1
+```
+
+El servidor demuestra que posee su clave privada mediante una firma digital, que el cliente verifica utilizando la clave pública.
+
+En este caso, la clave pública del servidor se encuentra en la línea 1 del fichero personal `known_hosts`.
+
+#### 4.4. Establecimiento de las claves de sesión
+
+```text
+debug1: SSH2_MSG_NEWKEYS sent
+debug1: SSH2_MSG_NEWKEYS received
+```
+
+Mediante el algoritmo de intercambio de claves se establece un secreto compartido del que se derivan las claves de sesión.
+
+Se activan las claves y los algoritmos negociados.
+
+En este punto disponemos de un canal cifrado entre el cliente y el servidor, cuya identidad ha sido verificada.
+
+El cifrado del tráfico se realiza mediante el algoritmo simétrico AES-256-CTR.
+
+#### 4.5. Autenticación del usuario
+
+```text
+debug1: Authentications that can continue: publickey,password
+debug1: Next authentication method: publickey
+```
+
+El servidor admite autenticación mediante clave pública y mediante contraseña.
+
+Como todavía no hemos configurado las claves del usuario, se utiliza la autenticación mediante contraseña.
+
+```text
+debug1: Next authentication method: password
+lsi@10.11.48.49's password:
+Authenticated to 10.11.48.49 ([10.11.48.49]:22) using "password".
+```
+
+#### 4.6. Transferencia del fichero
+
+```text
+debug1: Sending subsystem: sftp
+hola.txt                 100%   16    10.9KB/s   00:00
+scp: debug1: truncating at 16
+```
+
+Una vez establecido el canal cifrado y autenticado el usuario, SCP utiliza el subsistema SFTP para realizar la transferencia del fichero.
+
+Observamos que se ha transferido el 100 % del fichero, cuyo tamaño es de 16 bytes.
+
+```text
+Transferred: sent 3528, received 4204 bytes, in 0.1 seconds
+Bytes per second: sent 39845.2, received 47479.9
+debug1: Exit status 0
+```
+
+El código de salida 0 indica que la operación ha finalizado correctamente.
+
+La cantidad de bytes intercambiados es superior al tamaño del fichero porque también se transmiten datos correspondientes al establecimiento de la conexión, negociación de algoritmos, autenticación y gestión de la transferencia.
+
+### 5. Comprobación del fichero recibido
+
+Para comprobar que ambos ficheros tienen el mismo contenido, calculamos su hash SHA-256.
+
+En mi máquina (.42):
+
+```bash
+sha256sum /home/lsi/hola.txt
+```
+
+**Salida:**
+
+```text
+73eb8c9b32b92fe7aae7f2ee32c316b50b8cb9aeec900de35e59c27c840798af  /home/lsi/hola.txt
+```
+
+En la máquina de mi compañera (.49):
+
+```bash
+sha256sum /home/lsi/hola.txt
+```
+
+**Salida:**
+
+```text
+73eb8c9b32b92fe7aae7f2ee32c316b50b8cb9aeec900de35e59c27c840798af  /home/lsi/hola.txt
+```
+
+Comprobamos que ambos hashes coinciden, por lo que podemos verificar que los ficheros tienen el mismo contenido.
+
+### 6. Copia de la máquina de mi compañera a la mía
+
+Desde mi máquina (.42), realizamos la transferencia en sentido contrario:
+
+```bash
+scp -v -o Ciphers=aes256-ctr lsi@10.11.48.49:/home/lsi/hola.txt ./hola_recibido.txt
+```
+
+Guardamos el fichero recibido con un nombre diferente para no sobrescribir el original.
+
+Comprobamos que se utiliza el mismo algoritmo de cifrado:
+
+```text
+debug1: kex: server->client cipher: aes256-ctr MAC: umac-64-etm@openssh.com compression: none
+debug1: kex: client->server cipher: aes256-ctr MAC: umac-64-etm@openssh.com compression: none
+```
+
+Una vez establecido el canal cifrado y autenticado el usuario, se realiza la transferencia:
+
+```text
+debug1: Sending subsystem: sftp
+scp: debug1: Fetching /home/lsi/hola.txt to ./hola_recibido.txt
+hola.txt                 100%   16     8.4KB/s   00:00
+scp: debug1: truncating at 16
+```
+
+La transferencia finaliza correctamente:
+
+```text
+Transferred: sent 3564, received 4272 bytes, in 0.1 seconds
+Bytes per second: sent 41993.9, received 50336.1
+debug1: Exit status 0
+```
+
+Comprobamos el contenido del fichero recibido:
+
+```bash
+cat /home/lsi/hola_recibido.txt
+```
+
+**Salida:**
+
+```text
+Hola compañera
+```
+
+Comparamos los hashes de ambos ficheros:
+
+```bash
+sha256sum hola.txt hola_recibido.txt
+```
+
+**Salida:**
+
+```text
+73eb8c9b32b92fe7aae7f2ee32c316b50b8cb9aeec900de35e59c27c840798af  hola.txt
+73eb8c9b32b92fe7aae7f2ee32c316b50b8cb9aeec900de35e59c27c840798af  hola_recibido.txt
+```
+
+Los hashes coinciden exactamente, por lo que comprobamos que la transferencia en ambos sentidos ha conservado el contenido del fichero.
+### 7. Conclusión
+
+SCP permite realizar copias remotas de ficheros utilizando el canal seguro establecido mediante SSH.
+
+Podemos seleccionar un algoritmo de cifrado simétrico determinado mediante la opción `Ciphers`.
+
+Los algoritmos de intercambio de claves permiten establecer las claves de sesión, mientras que los algoritmos asimétricos de firma permiten autenticar al servidor.
+
+Una vez establecido el canal seguro y autenticado el usuario, el fichero se transfiere utilizando el algoritmo de cifrado simétrico seleccionado.
+
+En nuestro caso hemos utilizado AES-256-CTR y hemos comprobado mediante SHA-256 que el contenido del fichero se conserva durante las transferencias.
+
+El fichero viaja cifrado por la red, pero se almacena descifrado en el destino.
+
